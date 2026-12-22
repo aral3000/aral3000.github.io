@@ -96,6 +96,8 @@ document.addEventListener('DOMContentLoaded', () => {
             "cs3.desc": "Engineered an autonomous multi-step ReAct agent with web search tools, custom NumPy cosine similarity vector memory, and report synthesis.",
             "cs4.title": "Python AI Core Toolkit (TDD & NumPy)",
             "cs4.desc": "Modular software engineering and AI fundamentals monorepo implementing O(1) data structures, vectorized cosine matrices, and Pandas ETL verified by pytest.",
+            "cs5.title": "OpsTriage AI: Guardrailed Incident Triage Agent",
+            "cs5.desc": "Live SRE triage agent built with FastAPI, React + TypeScript, Neon PostgreSQL, and Gemini API, featuring secret redaction, prompt-injection defense, read-only command allowlists, and HITL audit trails.",
             "btn.click_insights": "Inspect full case study",
             "btn.click_insights_short": "View architecture",
             "exp.subtitle": "Track Record",
@@ -217,6 +219,8 @@ document.addEventListener('DOMContentLoaded', () => {
             "cs3.desc": "Merancang agen ReAct otonom multi-langkah dengan tool pencarian web, memori vektor kemiripan kosinus NumPy, dan sintesis laporan.",
             "cs4.title": "Python AI Core Toolkit (TDD & NumPy)",
             "cs4.desc": "Monorepo fundamental rekayasa perangkat lunak & AI dengan struktur data O(1), matriks kosinus tervektorisasi, dan ETL Pandas teruji pytest.",
+            "cs5.title": "OpsTriage AI: Agen Triase Insiden dengan Guardrails",
+            "cs5.desc": "Agen triase insiden live berbasis FastAPI, React + TypeScript, Neon PostgreSQL, dan Gemini API dengan redaksi secret, deteksi prompt injection, allowlist command read-only, serta audit trail HITL.",
             "btn.click_insights": "Buka studi kasus lengkap",
             "btn.click_insights_short": "Lihat arsitektur",
             "exp.subtitle": "Rekam Jejak",
@@ -600,6 +604,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalFooter = document.getElementById('modal-footer');
 
     const projectDetails = {
+        opstriage: {
+            tag: "Live Agentic Systems & Full-Stack Case Study",
+            title: "OpsTriage AI: Guardrailed Incident Triage & Runbook Agent",
+            body: `
+                <h4>Problem Statement</h4>
+                <p>On-call engineers spend critical minutes parsing raw incident logs that often contain leaked credentials or adversarial text while hunting for the right runbook.</p>
+
+                <h4>Architecture &amp; Engineering Highlights</h4>
+                <ul>
+                    <li><strong>Live Deployment (Free Tier):</strong> Frontend React + TypeScript console and FastAPI backend deployed on Vercel with Neon PostgreSQL (<code>-pooler</code> configured with <code>statement_cache_size=0</code>) and <code>gemini-flash-lite-latest</code> (~3.2s live triage).</li>
+                    <li><strong>Guardrails &amp; Security:</strong> Redacts secrets/JWTs/PII across <code>service</code>, <code>title</code>, and logs, isolates untrusted text inside escaped XML delimiters, enforces a read-only command allowlist (no <code>curl</code>, no <code>-f</code>, restricted <code>psql</code> catalogs), and protects write endpoints via <code>X-Webhook-Secret</code>.</li>
+                    <li><strong>Observability &amp; Reliability:</strong> Structured JSON logs (<code>structlog</code>), persisted <code>agent_runs</code>/<code>tool_calls</code> spans, immutable HITL approval audit trail, and deterministic rule-based fallback on timeouts or malformed JSON.</li>
+                    <li><strong>Verification &amp; Cloud Readiness:</strong> 14/14 independent adversarial audit findings closed; <code>pytest</code> (15/15) and <code>Vitest</code> (4/4) passing. Includes multi-stage Dockerfiles, <code>docker-compose.yml</code>, and a ready GCP Cloud Run WIF GitHub Actions workflow (<code>.github/workflows/ci-deploy.yml</code>).</li>
+                </ul>
+            `,
+            link: "https://github.com/aral3000/opstriage-ai",
+            demo: "https://opstriage-ai-three.vercel.app"
+        },
         stylegan: {
             tag: "Generative AI & Deep Learning Case Study",
             title: "StyleGAN2-ADA Cervical Image Augmentation & DenseNet121 Classification",
@@ -683,7 +705,10 @@ python infer.py --image sample_via.png --weights models/densenet121_cervical.pth
         modalTitle.textContent = data.title;
         modalBody.innerHTML = data.body;
         modalFooter.innerHTML = `
-            <a href="${data.link}" target="_blank" rel="noopener noreferrer" class="btn-primary-gold">
+            ${data.demo ? `<a href="${data.demo}" target="_blank" rel="noopener noreferrer" class="btn-primary-gold">
+                <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo
+            </a>` : ''}
+            <a href="${data.link}" target="_blank" rel="noopener noreferrer" class="${data.demo ? 'btn-keynote-secondary' : 'btn-primary-gold'}">
                 <i class="fab fa-github" aria-hidden="true"></i> View Repository
             </a>
         `;
